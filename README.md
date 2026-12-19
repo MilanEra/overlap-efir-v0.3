@@ -7,9 +7,9 @@ No build, no dependencies.
 
 Data loads via fetch, so a static server is required:
 
-    python3 -m http.server 3000
+    python3 -m http.server 8000
 
-Open http://localhost:3000. Opening index.html directly via file://
+Open http://localhost:8000. Opening index.html directly via file://
 will not work — the browser blocks local JSON fetches.
 
 ## Structure
