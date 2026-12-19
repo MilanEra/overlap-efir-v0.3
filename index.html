@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OVERLAP — Sports Calendar 2027</title>
+<meta name="description" content="All major sports events of the 2027 season on a single grid.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0C1017">
+<meta property="og:title" content="OVERLAP — Sports Calendar 2027">
+<meta property="og:description" content="All major sports events of the 2027 season on a single grid.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FFC72C'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%230C1017'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23FF3B45'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/calendar.css">
+<link rel="stylesheet" href="css/panels.css">
+<link rel="stylesheet" href="css/tuner.css">
+</head>
+<body>
+
+<a class="skip-link" href="#workspace" id="skipLink">Skip to calendar</a>
+
+<div class="top-stack" id="topStack">
+  <header class="app-header" id="appHeader" role="banner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div class="brand-text">
+        <span class="brand-title" id="brandTitle">OVERLAP</span>
+        <span class="brand-badge" id="brandBadge">—</span>
+      </div>
+    </div>
+
+    <nav class="nav-center" aria-label="Period navigation">
+      <button class="today-btn" id="todayBtn" type="button" title="Today (T)">Today</button>
+      <button class="nav-arrow" id="prevBtn" type="button" title="Previous period (←)" aria-label="Previous period">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <div class="period-label" id="periodLabel" role="status" aria-live="polite">—</div>
+      <button class="nav-arrow" id="nextBtn" type="button" title="Next period (→)" aria-label="Next period">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </nav>
+
+    <div class="header-actions">
+      <div class="search" id="searchBox">
+        <input type="search" id="searchInput" placeholder="Search events…" aria-label="Search events" autocomplete="off" spellcheck="false">
+        <button class="search-clear" id="searchClear" type="button" aria-label="Clear search" title="Clear search" hidden>✕</button>
+        <span class="skbd" aria-hidden="true">/</span>
+      </div>
+      <button class="link-btn" id="shareBtn" type="button" title="Copy link to current view">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"></path><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"></path></svg>
+        <span>Link</span>
+      </button>
+      <div class="view-switcher" role="group" aria-label="View mode">
+        <button class="view-btn" data-view="year" type="button" aria-pressed="false">Year</button>
+        <button class="view-btn active" data-view="month" type="button" aria-pressed="true">Month</button>
+        <button class="view-btn" data-view="week" type="button" aria-pressed="false">Week</button>
+      </div>
+      <time class="header-clock" id="headerClock" aria-label="Local time">--:--</time>
+    </div>
+  </header>
+
+  <div class="ticker" aria-label="Live updates">
+    <span class="tk-live"><i aria-hidden="true"></i><span id="tickerLiveLabel">LIVE</span></span>
+    <div class="tk-clip">
+      <div class="tk-flow" id="tickerFlow"></div>
+    </div>
+  </div>
+</div>
+
+<main class="workspace" id="workspace" tabindex="-1">
+  <section class="calendar-col" aria-label="Calendar">
+    <div class="hero" id="hero">
+      <div class="hero-title">
+        <span class="hero-month" id="heroMonth">—</span>
+        <span class="hero-year" id="heroYear">—</span>
+        <span class="hero-yr" id="heroNote"></span>
+      </div>
+    </div>
+
+    <div class="sp-row" id="sportRow" role="group" aria-label="Filter by sport"></div>
+
+    <div id="gridRoot" role="region" aria-live="polite">
+      <div class="loading">Loading…</div>
+    </div>
+  </section>
+
+  <aside class="sidebar" id="sidebar" aria-label="Events of period">
+    <div class="sb-head"><h2 id="sbTitle">Events</h2></div>
+    <div class="sb-list" id="sbList"></div>
+    <div class="sb-foot">
+      <button class="sbtn primary" id="exportPeriod" type="button">Export period · .ics</button>
+      <button class="sbtn ghost" id="exportYear" type="button">Whole year · .ics</button>
+    </div>
+  </aside>
+</main>
+
+<footer class="app-footer" id="appFooter" role="contentinfo">
+  <p class="foot-note" id="footNote">—</p>
+</footer>
+
+<div class="modal-backdrop" id="eventModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="event-modal" id="eventModal">
+    <div class="modal-hero" id="modalHero"></div>
+    <div class="modal-body">
+      <div class="modal-top">
+        <div class="modal-badges" id="modalBadges"></div>
+        <button class="modal-close" id="closeModalBtn" aria-label="Close" type="button">✕</button>
+      </div>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <div class="modal-meta-grid" id="modalMetaGrid"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-notice" id="toastNotice" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div style="padding:24px;color:#7E8CA0;">
+    OVERLAP needs JavaScript to render the calendar.
+  </div>
+</noscript>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

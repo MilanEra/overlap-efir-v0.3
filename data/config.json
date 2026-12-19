@@ -1,0 +1,19 @@
+{
+  "year": 2027,
+  "datasetId": "overlap-2027",
+  "storageKey": "overlap-ui",
+  "calendarName": "OVERLAP — Sports Calendar 2027",
+  "calendarDescription": "All major sports events of the 2027 season on a single grid. See overlaps, plan accordingly.",
+  "exportFileName": "overlap-2027",
+  "icsUidDomain": "overlap.demo",
+  "startMode": "today",
+  "theme": {
+    "id": "dark",
+    "label": "Dark"
+  },
+  "files": {
+    "sports": "data/sports.json",
+    "events": "data/events.json",
+    "ticker": "data/ticker.json"
+  }
+}

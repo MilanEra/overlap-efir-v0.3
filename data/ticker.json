@@ -1,0 +1,16 @@
+{
+  "ticker": [
+    { "text": "SUMMER PEAK · LATE JUNE", "goto": "2027-06-26" },
+    { "text": "TOUR DE FRANCE · GRAND DÉPART", "eventId": "tour-de-france" },
+    { "text": "WIMBLEDON · GRASS SWING", "eventId": "wimbledon" },
+    { "text": "WOMEN’S WORLD CUP · BRAZIL", "eventId": "womens-world-cup" },
+    { "text": "LE MANS · 24 HOURS", "eventId": "le-mans-24" },
+    { "text": "NBA FINALS · BEST OF SEVEN", "eventId": "nba-finals" },
+    { "text": "STANLEY CUP FINAL", "eventId": "stanley-cup-final" },
+    { "text": "WORLD AQUATICS · BUDAPEST", "eventId": "worlds-aquatics" },
+    { "text": "RUGBY WORLD CUP · AUSTRALIA", "eventId": "rugby-world-cup" },
+    { "text": "CRICKET WORLD CUP · SOUTH AFRICA", "eventId": "cricket-world-cup" },
+    { "text": "RYDER CUP · ADARE MANOR", "eventId": "golf-ryder-cup" },
+    { "text": "AMERICA’S CUP · NAPLES", "eventId": "americas-cup" }
+  ]
+}

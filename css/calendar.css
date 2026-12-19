@@ -1,0 +1,241 @@
+/* ================================================================
+   OVERLAP — css/calendar.css
+   Month grid, weekdays, tint-pills, continuation edges,
+   overlap tracks, UI body classes.
+   ================================================================ */
+
+/* ---------- weekdays header ---------- */
+.weekdays {
+  display: grid;
+  grid-template-columns: var(--wn) repeat(7, 1fr);
+  background: var(--panel2);
+  border: var(--grid-bw) solid var(--line);
+  padding: 8px 0;
+  margin-bottom: calc(var(--grid-bw) * -1);
+}
+.wd {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--wd-size);
+  letter-spacing: .18em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--sec);
+}
+.wd.wend { color: var(--accent); }
+
+/* ---------- month grid ---------- */
+.month-grid {
+  border: var(--grid-bw) solid var(--line);
+  background: var(--panel);
+}
+.week-row {
+  display: grid;
+  grid-template-columns: var(--wn) repeat(7, 1fr);
+  position: relative;
+  border-top: var(--grid-bw) solid var(--line);
+}
+.week-row:first-child { border-top: none; }
+
+.weeknum {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--sec);
+  opacity: .7;
+}
+
+.day {
+  border-right: var(--grid-bw) solid var(--line);
+  padding: var(--day-pad-y) var(--day-pad-x);
+  min-height: 100%;
+  position: relative;
+}
+.day:last-child { border-right: none; }
+.day.wend { background: rgba(var(--wend-rgb), var(--wend-alpha)); }
+
+.dnum {
+  font-family: var(--font-mono);
+  font-size: var(--dnum-size);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.day.outside .dnum { color: var(--sec); opacity: .45; }
+.day.today .dnum { color: var(--led); }
+
+.day.today::after {
+  content: "TODAY";
+  position: absolute;
+  top: var(--day-pad-y);
+  right: calc(var(--day-pad-x) - 2px);
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  letter-spacing: .14em;
+  color: var(--led);
+}
+
+.x-peak {
+  position: absolute;
+  top: var(--day-pad-y);
+  right: calc(var(--day-pad-x) - 2px);
+  z-index: 5;
+  background: var(--red);
+  color: var(--on-red);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--xpeak-size);
+  padding: 2px 7px;
+  transform: rotate(-4deg);
+}
+.day.today .x-peak { top: calc(var(--day-pad-y) + 18px); }
+
+/* ---------- event layer & pills ---------- */
+.ev-layer {
+  position: absolute;
+  top: var(--head);
+  left: var(--wn);
+  right: 0;
+  bottom: 6px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-auto-rows: var(--pillh);
+  row-gap: var(--gap);
+  padding: 0 var(--layer-pad-x);
+  pointer-events: none;
+}
+
+.pill {
+  pointer-events: auto;
+  position: relative;
+  height: var(--pillh);
+  border-radius: var(--pill-r);
+  background: color-mix(in srgb, var(--c, transparent) calc(var(--pill-bg-a) * 100%), transparent);
+  border: var(--pill-border-w) solid color-mix(in srgb, var(--c, transparent) calc(var(--pill-edge-a) * 100%), transparent);
+  color: var(--cd, var(--ink));
+  display: flex;
+  align-items: center;
+  gap: var(--pill-inner-gap);
+  padding: 0 var(--pill-pad-x);
+  margin-inline: calc(var(--pill-gap-x) / 2);
+  cursor: pointer;
+  overflow: hidden;
+  transition: filter .12s;
+  min-width: 0;
+}
+.pill:hover { filter: brightness(1.22); }
+.pill:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.p-dot {
+  width: var(--pill-dot-size);
+  height: var(--pill-dot-size);
+  border-radius: 50%;
+  background: var(--c);
+  flex: none;
+}
+.p-idx {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--pill-idx-size);
+  opacity: .85;
+  flex: none;
+}
+.p-t {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--pill-title-size);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.p-time {
+  font-family: var(--font-mono);
+  font-size: var(--pill-time-size);
+  opacity: .85;
+  flex: none;
+}
+.p-head,
+.p-tail {
+  font-family: var(--font-mono);
+  font-size: var(--pill-time-size);
+  opacity: .85;
+  flex: none;
+}
+.p-tail { margin-left: auto; }
+
+/* continuation edges */
+.pill.cl::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  border-left: 2px dashed var(--c);
+  opacity: .45;
+}
+.pill.cr::after {
+  content: "";
+  position: absolute;
+  right: 7px;
+  top: 8px;
+  bottom: 8px;
+  border-right: 2px dashed var(--c);
+  opacity: .45;
+}
+.pill.cl,
+.pill.cr { opacity: var(--dim-alpha); }
+.pill.cl:hover,
+.pill.cr:hover { opacity: 1; }
+
+/* search dim */
+.pill.is-dimmed-soft {
+  opacity: .18;
+  filter: saturate(.2);
+}
+.pill.is-dimmed-soft:hover { opacity: .55; }
+
+/* ---------- empty state ---------- */
+.cal-empty {
+  border: 1px dashed var(--line);
+  padding: 34px 20px;
+  text-align: center;
+  margin: 4px 0;
+}
+.ce-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.ce-desc {
+  margin-top: 6px;
+  color: var(--sec);
+  font-size: 12px;
+}
+
+/* ---------- UI body classes ---------- */
+body.no-titles .pill .p-t { display: none; }
+
+body.no-weekends .day.wend { background: none; }
+body.no-weekends .wd.wend { color: var(--sec); }
+
+body.no-grid .day { border-right-color: transparent; }
+body.no-grid .week-row { border-top-color: transparent; }
+body.no-grid .week-row:hover { border-top-color: var(--line); }
+
+body.no-weeknums .weekdays,
+body.no-weeknums .week-row { grid-template-columns: repeat(7, 1fr); }
+
+body.no-weeknums .weeknum,
+body.no-weeknums .weekdays > .weeknum-spacer { display: none; }
+
+body.no-weeknums .ev-layer { left: 0; }

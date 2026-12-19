@@ -1,0 +1,171 @@
+/* ================================================================
+   OVERLAP — css/base.css
+   Reset, typography, focus, a11y, background atmosphere.
+   No component styles here — those come in their own bricks.
+   ================================================================ */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scrollbar-color: color-mix(in srgb, var(--sec) 45%, transparent) var(--panel2);
+  scrollbar-width: thin;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--pitch);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.45;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color .2s, color .2s;
+}
+
+/* background atmosphere — three hues from the subject:
+   brand red, live green, pitch blue. Low alpha, depth only. */
+body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(640px 420px at 12% -4%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%),
+    radial-gradient(720px 480px at 88% 4%, color-mix(in srgb, var(--led) 5%, transparent), transparent 70%),
+    radial-gradient(560px 380px at 50% 106%, color-mix(in srgb, #2E86FF 5%, transparent), transparent 72%);
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--panel2); }
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--sec) 45%, transparent);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+::-webkit-scrollbar-corner { background: var(--panel2); }
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  color: var(--ink);
+}
+
+button, input { font-family: inherit; }
+:disabled { cursor: not-allowed; }
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* skip link — visible only on focus */
+.skip-link {
+  position: absolute; left: -9999px; top: 8px; z-index: 200;
+  background: var(--accent-solid); color: var(--on-accent);
+  font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 4px;
+  text-decoration: none;
+}
+.skip-link:focus { left: 8px; }
+
+/* visually hidden but accessible */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* ----------------------------------------------------------------
+    Minimal chrome for brick #1 (header, main, footer).
+    Full layout comes in later bricks — layout.css will replace this.
+---------------------------------------------------------------- */
+.app-header {
+  display: flex;
+  align-items: center;
+  max-width: var(--page-w);
+  width: 100%;
+  margin: 0 auto;
+  padding: 14px 26px;
+}
+
+.brand { display: flex; gap: 12px; align-items: center; }
+
+.brand-mark {
+  width: 34px; height: 34px; flex: none;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+.brand-mark::after {
+  content: ""; width: 12px; height: 12px; background: var(--pitch);
+  clip-path: polygon(3px 0, 100% 0, 100% calc(100% - 3px), calc(100% - 3px) 100%, 0 100%, 0 3px);
+}
+
+.brand-title {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.brand-badge {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* header clock — temporary placement, right side of the header */
+.header-clock {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: var(--sec);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.workspace {
+  flex: 1;
+  max-width: var(--page-w);
+  width: 100%;
+  margin: 0 auto;
+  padding: 18px 26px 24px;
+}
+
+.loading {
+  padding: 60px 0;
+  text-align: center;
+  color: var(--sec);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: .1em;
+}
+
+.app-footer {
+  max-width: var(--page-w);
+  width: 100%;
+  margin: 0 auto;
+  padding: 14px 26px 20px;
+  border-top: 1px solid var(--line);
+}
+.foot-note {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--sec);
+  letter-spacing: .04em;
+}

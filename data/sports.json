@@ -1,0 +1,46 @@
+{
+  "sports": {
+    "football":      { "label": "Football",        "icon": "⚽",  "family": "ball",     "color": "#2E86FF", "ink": "#7AAEFF", "featured": true },
+    "basketball":    { "label": "Basketball",      "icon": "🏀", "family": "ball",     "color": "#FF9E1F", "ink": "#FFB961", "featured": true },
+    "volleyball":    { "label": "Volleyball",      "icon": "🏐", "family": "ball",     "color": "#FBBF24", "ink": "#FDE68A", "featured": false },
+    "handball":      { "label": "Handball",        "icon": "🤾", "family": "ball",     "color": "#6366F1", "ink": "#A5B4FC", "featured": false },
+    "rugby":         { "label": "Rugby",           "icon": "🏉", "family": "ball",     "color": "#A16207", "ink": "#FACC15", "featured": false },
+    "baseball":      { "label": "Baseball",        "icon": "⚾", "family": "ball",     "color": "#F2D64B", "ink": "#F7E07E", "featured": false },
+    "cricket":       { "label": "Cricket",         "icon": "🏏", "family": "ball",     "color": "#84CC16", "ink": "#BEF264", "featured": false },
+    "hockey":        { "label": "Hockey",          "icon": "🏒", "family": "ball",     "color": "#31C9F0", "ink": "#71D9F4", "featured": true },
+
+    "tennis":        { "label": "Tennis",          "icon": "🎾", "family": "racket",   "color": "#FF4D5E", "ink": "#FF8A93", "featured": true },
+    "tabletennis":   { "label": "Table Tennis",    "icon": "🏓", "family": "racket",   "color": "#FB7185", "ink": "#FDA4AF", "featured": false },
+    "badminton":     { "label": "Badminton",       "icon": "🏸", "family": "racket",   "color": "#E11D48", "ink": "#FB7185", "featured": false },
+    "squash":        { "label": "Squash",          "icon": "⚫", "family": "racket",   "color": "#F43F5E", "ink": "#FDA4AF", "featured": false },
+    "motorsport":    { "label": "Motorsport",      "icon": "🏎️", "family": "motor",    "color": "#9E6DFF", "ink": "#BC9BFF", "featured": false },
+    "cycling":       { "label": "Cycling",         "icon": "🚴", "family": "cycle",    "color": "#16C874", "ink": "#62DB9E", "featured": false },
+
+    "swimming":      { "label": "Aquatics",        "icon": "🏊", "family": "water",    "color": "#1FA2FF", "ink": "#6BC4FF", "featured": false },
+    "diving":        { "label": "Diving",          "icon": "🤿", "family": "water",    "color": "#06B6D4", "ink": "#67E8F9", "featured": false },
+    "waterpolo":     { "label": "Water Polo",      "icon": "🤽", "family": "water",    "color": "#0891B2", "ink": "#22D3EE", "featured": false },
+    "rowing":        { "label": "Rowing",          "icon": "🚣", "family": "water",    "color": "#0E7490", "ink": "#4DD0E1", "featured": false },
+    "sailing":       { "label": "Sailing",         "icon": "⛵", "family": "water",    "color": "#155E75", "ink": "#38BDF8", "featured": false },
+
+    "winter":        { "label": "Winter Sports",   "icon": "⛷️", "family": "winter",   "color": "#8FD9FF", "ink": "#D6F0FF", "featured": false },
+    "combat":        { "label": "Combat Sports",   "icon": "🥊", "family": "combat",   "color": "#FF6B00", "ink": "#FFA463", "featured": false },
+
+    "golf":          { "label": "Golf",            "icon": "⛳", "family": "target",   "color": "#22C55E", "ink": "#86EFAC", "featured": false },
+    "darts":         { "label": "Darts",           "icon": "🎯", "family": "target",   "color": "#D4A017", "ink": "#EFC65A", "featured": false },
+    "snooker":       { "label": "Snooker",         "icon": "🎱", "family": "target",   "color": "#B45309", "ink": "#F59E0B", "featured": false },
+    "archery":       { "label": "Archery",         "icon": "🏹", "family": "target",   "color": "#CA8A04", "ink": "#FDE047", "featured": false },
+    "shooting":      { "label": "Shooting",        "icon": "🔫", "family": "target",   "color": "#78716C", "ink": "#D6D3D1", "featured": false },
+
+    "athletics":     { "label": "Athletics",       "icon": "🏃", "family": "athletic", "color": "#FF3B8E", "ink": "#FF87B8", "featured": false },
+    "gymnastics":    { "label": "Gymnastics",      "icon": "🤸", "family": "athletic", "color": "#DB2777", "ink": "#F472B6", "featured": false },
+    "weightlifting": { "label": "Weightlifting",   "icon": "🏋️", "family": "athletic", "color": "#9F1239", "ink": "#FB7185", "featured": false },
+    "triathlon":     { "label": "Triathlon",       "icon": "⏱", "family": "athletic", "color": "#E11D48", "ink": "#FF8FA3", "featured": false },
+    "equestrian":    { "label": "Equestrian",      "icon": "🏇", "family": "athletic", "color": "#92400E", "ink": "#D97706", "featured": false },
+
+    "skate":         { "label": "Skateboarding",   "icon": "🛹", "family": "board",    "color": "#B4FF39", "ink": "#D6FF8C", "featured": false },
+    "surf":          { "label": "Surfing",         "icon": "🏄", "family": "board",    "color": "#65A30D", "ink": "#A3E635", "featured": false },
+    "climbing":      { "label": "Climbing",        "icon": "🧗", "family": "board",    "color": "#4D7C0F", "ink": "#84CC16", "featured": false },
+
+    "esports":       { "label": "Esports",         "icon": "🎮", "family": "cyber",    "color": "#7C3AED", "ink": "#B79BFF", "featured": false }
+  }
+}

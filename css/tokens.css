@@ -1,0 +1,157 @@
+/* ================================================================
+   OVERLAP — css/tokens.css
+   Theme seam + design geometry. All tunable via Design Tuner.
+
+   Dark palette: GRID — live-score data terminal.
+   Neutral graphite substrate, red as the single brand accent,
+   a separate green reserved for live / today.
+   Light theme is intentionally unchanged; it gets its own pass later.
+   ================================================================ */
+
+:root,
+html[data-theme="dark"] {
+  /* --- geometry --- */
+  --page-w: 1280px;
+  --wn: 44px;
+  --head: 36px;
+  --row-min-h: 92px;
+  --row-base: 44px;
+  --grid-bw: 1px;
+  --layer-pad-x: 6px;
+
+  /* --- pills --- */
+  --pillh: 28px;
+  --gap: 6px;
+  --pill-gap-x: 4px;
+  --pill-r: 30px;
+  --pill-pad-x: 12px;
+  --pill-inner-gap: 7px;
+  --pill-border-w: 1px;
+  --pill-bg-a: .14;
+  --pill-edge-a: .45;
+  --pill-title-size: 10.5px;
+  --pill-idx-size: 10px;
+  --pill-time-size: 9px;
+  --pill-dot-size: 7px;
+  --dim-alpha: .5;
+  --xpeak-size: 10.5px;
+  --chip-bg-a: .13;
+  --chip-r: 999px;
+
+  /* --- day cell --- */
+  --day-pad-y: 9px;
+  --day-pad-x: 10px;
+  --dnum-size: 14px;
+  --wd-size: 11px;
+
+  /* --- hero / type --- */
+  --hero-month-size: 56px;
+  --hero-year-size: 56px;
+  --period-label-size: 22px;
+
+  /* --- weekend tint: neutral wash, not accent --- */
+  --wend-rgb: 154, 161, 171;
+  --wend-alpha: 0.035;
+  --wend-tint: rgba(var(--wend-rgb), var(--wend-alpha));
+
+  /* --- palette: GRID dark ---
+     Neutral graphite. No blue cast — the sport tints carry all the color. */
+  --pitch: #0B0D10;
+  --panel: #14171C;
+  --panel2: #0F1216;
+  --line: #24282F;
+  --line2: #333942;
+  --ink: #F4F6F8;
+  --sec: #9AA1AB;
+  --sec2: #6B7280;
+
+  /* Accent pair, same idiom as the source's --red / --red-ink:
+     --accent       vivid, for strokes, icons, text on dark, focus, glow
+     --accent-solid deep enough to carry white text at AA (4.86:1) */
+  --accent: #E8322A;
+  --accent-solid: #D92B23;
+  --accent-tint: rgba(232, 50, 42, .12);
+  --on-accent: #FFFFFF;
+
+  /* Semantic */
+  --red: #D92B23;
+  --on-red: #FFFFFF;
+  --led: #1DB954;
+
+  /* Depth */
+  --scrim: rgba(8, 9, 11, .74);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, .50);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, .40);
+
+  /* Compatibility aliases — existing rules keep working untouched.
+     New code should use --accent / --accent-tint. */
+  --gold: var(--accent);
+  --gold-tint: var(--accent-tint);
+
+  /* --- typography --- */
+  --font-display: 'Oswald', 'Arial Narrow', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', ui-monospace, monospace;
+}
+
+html[data-theme="light"] {
+  --pitch: #F4F1EA;
+  --panel: #FFFFFF;
+  --panel2: #EFEAE0;
+  --line: #E2DCCF;
+  --line2: #D6CFC0;
+  --ink: #26241F;
+  --sec: #8A8474;
+  --sec2: #A39C8C;
+
+  --accent: #C08A12;
+  --accent-solid: #C08A12;
+  --accent-tint: rgba(192, 138, 18, .10);
+  --on-accent: #141821;
+
+  --red: #E5484D;
+  --on-red: #FFFFFF;
+  --led: #0E9F6E;
+
+  --scrim: rgba(38, 36, 31, .50);
+  --shadow-lg: 0 24px 60px rgba(60, 50, 30, .22);
+  --shadow-md: 0 12px 28px rgba(60, 50, 30, .16);
+
+  --gold: var(--accent);
+  --gold-tint: var(--accent-tint);
+
+  --wend-rgb: 192, 138, 18;
+  --wend-alpha: 0.015;
+}
+
+@media (prefers-color-scheme: light) {
+  html[data-theme="auto"] {
+    --pitch: #F4F1EA;
+    --panel: #FFFFFF;
+    --panel2: #EFEAE0;
+    --line: #E2DCCF;
+    --line2: #D6CFC0;
+    --ink: #26241F;
+    --sec: #8A8474;
+    --sec2: #A39C8C;
+
+    --accent: #C08A12;
+    --accent-solid: #C08A12;
+    --accent-tint: rgba(192, 138, 18, .10);
+    --on-accent: #141821;
+
+    --red: #E5484D;
+    --on-red: #FFFFFF;
+    --led: #0E9F6E;
+
+    --scrim: rgba(38, 36, 31, .50);
+    --shadow-lg: 0 24px 60px rgba(60, 50, 30, .22);
+    --shadow-md: 0 12px 28px rgba(60, 50, 30, .16);
+
+    --gold: var(--accent);
+    --gold-tint: var(--accent-tint);
+
+    --wend-rgb: 192, 138, 18;
+    --wend-alpha: 0.015;
+  }
+}
