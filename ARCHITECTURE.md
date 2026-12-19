@@ -279,7 +279,3 @@ Design polish. Feature development is paused.‍ Work with what exists.︈
 Do not propose new features until the design iteration is closed.⁤
 ```
 
-
-7. **Триггеры** — без изменений, уже были точными
-
-Файл готов к копированию поверх `ARCHITECTURE.md`.
