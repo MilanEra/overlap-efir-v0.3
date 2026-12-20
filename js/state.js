@@ -6,7 +6,7 @@
 ================================================================ */
 
 import { STORAGE_KEYS } from './config.js';
-import { pad2 } from './utils.js';
+import { fmtIsoDate as formatDateKey } from './utils.js';
 
 function safeStorageGet(key) {
   try { return localStorage.getItem(key); } catch { return null; }
@@ -31,10 +31,6 @@ function parseHash() {
     q: params.get('q'),
     tz: params.get('tz'),
   };
-}
-
-function formatDateKey(d) {
-  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
 }
 
 function parseDateKey(str) {
