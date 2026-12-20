@@ -6,7 +6,7 @@
   "calendarDescription": "All major sports events of the 2027 season on a single grid. See overlaps, plan accordingly.",
   "exportFileName": "overlap-2027",
   "icsUidDomain": "overlap.demo",
-  "startMode": "today",
+  "startMode": "auto",
   "theme": {
     "id": "dark",
     "label": "Dark"
