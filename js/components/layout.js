@@ -167,3 +167,19 @@ export function makeIsToday() {
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   return d => sameDay(d, today);
 }
+
+/* ---------- week grid ----------
+   Monday-first array of 7 local-midnight Dates for the week
+   containing cursor. Local getters only — never toISOString().
+----------------------------------- */
+export function buildWeekDays(cursor) {
+  const offset = (cursor.getDay() + 6) % 7;
+  const monday = new Date(
+    cursor.getFullYear(), cursor.getMonth(), cursor.getDate() - offset
+  );
+  const days = [];
+  for (let i = 0; i < 7; i++) {
+    days.push(new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i));
+  }
+  return days;
+}
