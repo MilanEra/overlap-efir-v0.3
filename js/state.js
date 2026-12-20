@@ -3,7 +3,7 @@
    Single source of truth for runtime state.
    Syncs with location.hash and localStorage (theme + UI).
    Sport filter is multi-select: sportFilters: string[].
-   ================================================================ */
+================================================================ */
 
 import { STORAGE_KEYS } from './config.js';
 import { pad2 } from './utils.js';
@@ -57,12 +57,12 @@ function buildHash(state) {
 
 /* ---------- start cursor ----------
    Priority:
-   1. explicit date in the URL hash (deep links always win)
-   2. config.startMode
+     1. explicit date in the URL hash (deep links always win)
+     2. config.startMode
         'today' — literally today, even outside the dataset year
         'auto'  — today when inside the dataset year, otherwise
                   the first event of the season
-   3. legacy config.defaultDate, then 1 Jan of the dataset year
+     3. 1 Jan of the dataset year (final fallback)
    All dates are built from local getters — never toISOString().
 ----------------------------------- */
 function resolveStartCursor(config, events, hash) {
@@ -76,7 +76,6 @@ function resolveStartCursor(config, events, hash) {
   const mode = config.startMode === 'auto' ? 'auto' : 'today';
 
   if (mode === 'today') return today;
-
   if (today.getFullYear() === config.year) return today;
 
   if (Array.isArray(events) && events.length) {
@@ -84,11 +83,6 @@ function resolveStartCursor(config, events, hash) {
     if (first && first.sDate instanceof Date && !Number.isNaN(first.sDate.getTime())) {
       return new Date(first.sDate.getFullYear(), first.sDate.getMonth(), first.sDate.getDate());
     }
-  }
-
-  if (config.defaultDate) {
-    const legacy = parseDateKey(config.defaultDate);
-    if (legacy) return legacy;
   }
 
   return new Date(config.year, 0, 1);
@@ -104,42 +98,38 @@ export function createStore(config, events = []) {
     ? savedTheme
     : (config.theme && config.theme.id) || 'dark';
 
-const UI_DEFAULTS = {
-  pillHeight: 28,
-  dayGap: 6,
-  dimStrength: 50,
-  showTitles: true,
-  showMarkers: true,
-  weekendTint: true,
-  dayGrid: true,
-  weekNumbers: true,
-  barCollapsed: false,
-};
+  const UI_DEFAULTS = {
+    showTitles: true,
+    weekendTint: true,
+    dayGrid: true,
+    weekNumbers: true,
+    barCollapsed: false,
+  };
 
-function loadSavedUi() {
-  const raw = safeStorageGet(STORAGE_KEYS.ui);
-  if (!raw) return {};
-  try {
-    const parsed = JSON.parse(raw);
-    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-      return parsed;
-    }
-  } catch { /* ignore broken JSON */ }
-  return {};
-}
+  function loadSavedUi() {
+    const raw = safeStorageGet(STORAGE_KEYS.ui);
+    if (!raw) return {};
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        return parsed;
+      }
+    } catch { /* ignore broken JSON */ }
+    return {};
+  }
 
-const ui = { ...UI_DEFAULTS, ...loadSavedUi() };
+  const ui = { ...UI_DEFAULTS, ...loadSavedUi() };
 
-let state = {
-  view: ['year', 'month', 'week'].includes(hash.view) ? hash.view : 'month',
-  cursor,
-  sportFilters: parseSports(hash.sports),
-  q: hash.q || '',
-  tzMode: ['event', 'local', 'custom'].includes(hash.tz) ? hash.tz : 'event',
-  customTz: null,
-  theme,
-  ui,
-};
+  let state = {
+    view: ['year', 'month', 'week'].includes(hash.view) ? hash.view : 'month',
+    cursor,
+    sportFilters: parseSports(hash.sports),
+    q: hash.q || '',
+    tzMode: ['event', 'local', 'custom'].includes(hash.tz) ? hash.tz : 'event',
+    customTz: null,
+    theme,
+    ui,
+  };
 
   let syncingHash = false;
 
@@ -162,12 +152,14 @@ let state = {
     const prev = state;
     state = { ...state, ...partial };
     if (partial.ui) state.ui = { ...prev.ui, ...partial.ui };
+
     if (partial.theme && partial.theme !== prev.theme) {
       safeStorageSet(STORAGE_KEYS.theme, partial.theme);
     }
     if (partial.ui) {
       safeStorageSet(STORAGE_KEYS.ui, JSON.stringify(state.ui));
     }
+
     syncHash();
     notify();
   }
