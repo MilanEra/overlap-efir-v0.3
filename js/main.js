@@ -92,7 +92,6 @@ async function bootstrap() {
     /* Geometry CSS vars are owned by tokens.css + Design Tuner.
        Only body classes are applied here. */
     document.body.classList.toggle('no-titles', !ui.showTitles);
-    document.body.classList.toggle('no-markers', !ui.showMarkers);
     document.body.classList.toggle('no-weekends', !ui.weekendTint);
     document.body.classList.toggle('no-grid', !ui.dayGrid);
     document.body.classList.toggle('no-weeknums', !ui.weekNumbers);
