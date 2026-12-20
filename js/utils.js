@@ -47,6 +47,13 @@ export function pad2(n) {
 
 /* ---------- Dates ---------- */
 
+/* Local ISO-like date key (YYYY-MM-DD) from local getters only.
+   NEVER toISOString() here: it shifts the date in positive UTC
+   offsets (UTC+2 and beyond return the previous day). */
+export function fmtIsoDate(d) {
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+
 export function startOfDay(d) {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate());
 }
