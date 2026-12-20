@@ -1,0 +1,214 @@
+/* ================================================================
+   OVERLAP — css/week.css
+   Week view: seven day columns, stacked cards, in-place overflow.
+   Colors only via tokens, currentColor mixes and per-card --c tint.
+   Geometry lives in tokens.css (--wk-*).
+================================================================ */
+
+.wk-wrap {
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-color: var(--line) transparent;
+}
+.wk-wrap::-webkit-scrollbar { height: 8px; }
+.wk-wrap::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 4px;
+}
+.wk-wrap::-webkit-scrollbar-track {
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+.wk-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(var(--wk-col-min), 1fr));
+  gap: var(--wk-gap);
+  align-items: stretch;
+}
+
+/* ---------- day column ---------- */
+
+.wk-day {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--wk-day-r);
+  background: var(--panel);
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+.wk-day.is-weekend {
+  background: rgba(var(--wend-rgb), var(--wend-alpha));
+}
+body.no-weekends .wk-day.is-weekend {
+  background: var(--panel);
+}
+
+.wk-day.is-today {
+  border-color: color-mix(in srgb, currentColor 45%, var(--line));
+}
+.wk-day.is-today .wk-head {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.wk-day.is-peak {
+  border-color: color-mix(in srgb, currentColor 55%, var(--line));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent);
+}
+
+/* ---------- head ---------- */
+
+.wk-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: var(--wk-head-pad);
+  border-bottom: 1px solid var(--line);
+}
+
+.wk-dow {
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  opacity: .6;
+}
+.wk-day.is-weekend .wk-dow {
+  opacity: .9;
+  font-weight: 600;
+}
+
+.wk-num {
+  font-family: var(--font-display);
+  font-size: 20px;
+}
+
+.wk-count {
+  margin-left: auto;
+  font-size: 11px;
+  line-height: 1;
+  padding: 4px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  opacity: .75;
+}
+
+.wk-today {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+}
+
+/* ---------- stack ---------- */
+
+.wk-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wk-stack-gap);
+  padding: var(--wk-stack-pad);
+  flex: 1;
+  min-width: 0;
+}
+
+.wk-quiet {
+  font-style: italic;
+  opacity: .5;
+  font-size: 12.5px;
+  padding: 4px 2px;
+}
+
+/* ---------- card ---------- */
+
+.wk-card {
+  --c: #888;
+  --cd: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  padding: var(--wk-card-pad);
+  border: 1px solid color-mix(in srgb, var(--c) var(--pill-edge-a), transparent);
+  border-left: 3px solid var(--c);
+  border-radius: var(--wk-card-r);
+  background: color-mix(in srgb, var(--c) var(--pill-bg-a), transparent);
+  cursor: pointer;
+  position: relative;
+}
+.wk-card:hover {
+  background: color-mix(in srgb, var(--c) calc(var(--pill-bg-a) + 8%), transparent);
+}
+
+.wk-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.wk-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  opacity: .75;
+  min-width: 0;
+}
+.wk-time { white-space: nowrap; }
+.wk-sport {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* multi-day continuation marks */
+.wk-card.cont-from::before,
+.wk-card.cont-to::after {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: 10px;
+  opacity: .7;
+}
+.wk-card.cont-from::before { content: '‹'; left: 6px; }
+.wk-card.cont-to::after  { content: '›'; right: 6px; }
+
+/* ---------- overflow ---------- */
+
+.wk-more {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 1px dashed var(--line);
+  border-radius: var(--wk-card-r);
+  padding: 7px 10px;
+  font-size: 11.5px;
+  opacity: .85;
+  text-align: left;
+}
+.wk-more:hover {
+  opacity: 1;
+  border-style: solid;
+}
+.wk-more .wk-more-minus { display: none; }
+
+.wk-day.is-collapsed .wk-card:nth-child(n+7) { display: none; }
+.wk-day.is-collapsed .wk-more .wk-more-plus  { display: none; }
+.wk-day.is-collapsed .wk-more .wk-more-minus { display: inline; }
+
+/* ---------- narrow screens: horizontal snap scroll ---------- */
+
+@media (max-width: 1100px) {
+  .wk-wrap { scroll-snap-type: x proximity; }
+}
