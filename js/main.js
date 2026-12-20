@@ -129,7 +129,7 @@ async function bootstrap() {
 
     const periodInfo = getPeriodInfo(state);
     renderSidebar(ctx, state, periodInfo);
-    updateHero(state);
+    updateHero(state, periodInfo);
     updatePeriodLabel(state);
   }
 
