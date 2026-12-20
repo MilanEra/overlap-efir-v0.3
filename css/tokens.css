@@ -155,3 +155,15 @@ html[data-theme="light"] {
     --wend-alpha: 0.015;
   }
 }
+
+/* ---- week view geometry (brick #8) ---- */
+:root {
+  --wk-col-min: 160px;
+  --wk-gap: 10px;
+  --wk-day-r: 12px;
+  --wk-card-r: 10px;
+  --wk-card-pad: 9px 10px;
+  --wk-head-pad: 10px 12px 8px;
+  --wk-stack-gap: 8px;
+  --wk-stack-pad: 10px;
+}
