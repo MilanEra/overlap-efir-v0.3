@@ -1,21 +1,23 @@
 /* ================================================================
    OVERLAP — js/main.js
-   Brick #7 + Design Tuner. CSS geometry vars are managed by
-   tokens.css / tuner; applyUi only toggles body classes.
+   Brick #7 + Design Tuner + Week view. CSS geometry vars are
+   managed by tokens.css / tuner; applyUi only toggles body classes.
 ================================================================ */
 
 import { DATA_URLS } from './config.js';
-import { t } from './i18n/en.js';
+import { t, MONTHS_SHORT } from './i18n/en.js';
 import { loadAllData, DataError } from './dataService.js';
 import { createStore } from './state.js';
-import { el, addDays } from './utils.js';
+import { el, addDays, pad2, isoWeek } from './utils.js';
 import { initClock } from './components/clock.js';
 import {
   makeIsToday,
   visibleEvents,
   eventsInRange,
+  buildWeekDays,
 } from './components/layout.js';
 import { renderMonthView } from './components/monthView.js';
+import { renderWeekView } from './components/weekView.js';
 import { initHeader } from './components/header.js';
 import { updateHero } from './components/hero.js';
 import { initFilters } from './components/filters.js';
@@ -30,6 +32,7 @@ async function bootstrap() {
   const brandBadge = document.getElementById('brandBadge');
   const footNote = document.getElementById('footNote');
   const brandTitle = document.getElementById('brandTitle');
+  const periodLabel = document.getElementById('periodLabel');
 
   initClock();
   gridRoot.textContent = t('app.loading');
@@ -97,9 +100,25 @@ async function bootstrap() {
     document.body.classList.toggle('no-weeknums', !ui.weekNumbers);
   }
 
+  /* Week period caption lives here until header.js owns it natively.
+     For month/year header.js writes the label; we only override week. */
+  function updatePeriodLabel(state) {
+    if (!periodLabel) return;
+    if (state.view !== 'week') return;
+    const days = buildWeekDays(state.cursor);
+    const a = days[0];
+    const b = days[6];
+    /* ISO week number = ISO week of the Thursday of this week */
+    const thu = new Date(a.getFullYear(), a.getMonth(), a.getDate() + 3);
+    periodLabel.textContent =
+      fmtWeekRange(a, b) + ' · ' + t('week.label', { n: isoWeek(thu) });
+  }
+
   function renderCurrentView(state) {
     if (state.view === 'month') {
       renderMonthView(gridRoot, ctx, state);
+    } else if (state.view === 'week') {
+      renderWeekView(gridRoot, ctx, state);
     } else {
       gridRoot.textContent = '';
       const box = el('div', 'cal-empty');
@@ -111,6 +130,7 @@ async function bootstrap() {
     const periodInfo = getPeriodInfo(state);
     renderSidebar(ctx, state, periodInfo);
     updateHero(state);
+    updatePeriodLabel(state);
   }
 
   const actions = {
@@ -219,6 +239,24 @@ async function bootstrap() {
     sports: Object.keys(sports).length,
     ticker: ticker.length,
   });
+}
+
+/* ---------- week range caption ---------- */
+
+function fmtWeekRange(a, b) {
+  const sameM = a.getMonth() === b.getMonth();
+  const sameY = a.getFullYear() === b.getFullYear();
+  if (sameM) {
+    return pad2(a.getDate()) + '–' + pad2(b.getDate()) + ' ' +
+      MONTHS_SHORT[b.getMonth()] + ' ' + b.getFullYear();
+  }
+  if (sameY) {
+    return pad2(a.getDate()) + ' ' + MONTHS_SHORT[a.getMonth()] +
+      ' – ' + pad2(b.getDate()) + ' ' + MONTHS_SHORT[b.getMonth()] + ' ' +
+      b.getFullYear();
+  }
+  return pad2(a.getDate()) + ' ' + MONTHS_SHORT[a.getMonth()] + ' ' + a.getFullYear() +
+    ' – ' + pad2(b.getDate()) + ' ' + MONTHS_SHORT[b.getMonth()] + ' ' + b.getFullYear();
 }
 
 function renderError(root, err) {
