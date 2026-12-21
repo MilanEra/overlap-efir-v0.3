@@ -3,6 +3,7 @@
    Week view: seven day columns, stacked cards, in-place overflow.
    Colors only via tokens, currentColor mixes and per-card --c tint.
    Geometry lives in tokens.css (--wk-*).
+   Alphas use the calc(var(--x) * 100%) pattern, same as calendar.css.
 ================================================================ */
 
 .wk-wrap {
@@ -135,20 +136,28 @@ body.no-weekends .wk-day.is-weekend {
   font: inherit;
   color: inherit;
   padding: var(--wk-card-pad);
-  border: 1px solid color-mix(in srgb, var(--c) var(--pill-edge-a), transparent);
+  border: 1px solid color-mix(in srgb, var(--c) calc(var(--pill-edge-a) * 100%), transparent);
   border-left: 3px solid var(--c);
   border-radius: var(--wk-card-r);
-  background: color-mix(in srgb, var(--c) var(--pill-bg-a), transparent);
+  background: color-mix(in srgb, var(--c) calc(var(--pill-bg-a) * 100%), transparent);
   cursor: pointer;
   position: relative;
+  transition: filter .12s, box-shadow .12s, border-color .12s;
 }
 .wk-card:hover {
-  background: color-mix(in srgb, var(--c) calc(var(--pill-bg-a) + 8%), transparent);
+  background: color-mix(in srgb, var(--c) calc(var(--pill-bg-a) * 100% + 8%), transparent);
+}
+
+/* hover: whole-event highlight across all day columns */
+.wk-card.is-hot {
+  border-color: var(--c);
+  filter: brightness(1.25);
+  box-shadow: 0 2px 12px color-mix(in srgb, var(--c) calc(var(--pill-edge-a) * 100%), transparent);
 }
 
 .wk-title {
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.35;
   display: -webkit-box;
   -webkit-line-clamp: 2;
