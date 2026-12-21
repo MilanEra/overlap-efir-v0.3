@@ -109,6 +109,7 @@ async function bootstrap() {
     const a = days[0];
     const b = days[6];
     periodLabel.textContent = fmtWeekRange(a, b);
+  }
     function renderCurrentView(state) {
     setHot(null); /* DOM rebuilt — drop stale hover highlight */
     if (state.view === 'month') {
