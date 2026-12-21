@@ -8,7 +8,7 @@ import { DATA_URLS } from './config.js';
 import { t, MONTHS_SHORT } from './i18n/en.js';
 import { loadAllData, DataError } from './dataService.js';
 import { createStore } from './state.js';
-import { el, addDays, pad2, isoWeek } from './utils.js';
+import { el, addDays, pad2 } from './utils.js';
 import { initClock } from './components/clock.js';
 import {
   makeIsToday,
@@ -105,15 +105,10 @@ async function bootstrap() {
   function updatePeriodLabel(state) {
     if (!periodLabel) return;
     if (state.view !== 'week') return;
-    const days = buildWeekDays(state.cursor);
+   const days = buildWeekDays(state.cursor);
     const a = days[0];
     const b = days[6];
-    /* ISO week number = ISO week of the Thursday of this week */
-    const thu = new Date(a.getFullYear(), a.getMonth(), a.getDate() + 3);
-    periodLabel.textContent =
-      fmtWeekRange(a, b) + ' · ' + t('week.label', { n: isoWeek(thu) });
-  }
-
+    periodLabel.textContent = fmtWeekRange(a, b);
     function renderCurrentView(state) {
     setHot(null); /* DOM rebuilt — drop stale hover highlight */
     if (state.view === 'month') {
