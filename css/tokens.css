@@ -1,12 +1,13 @@
 /* ================================================================
    OVERLAP — css/tokens.css
    Theme seam + design geometry. All tunable via Design Tuner.
-
    Dark palette: GRID — live-score data terminal.
    Neutral graphite substrate, red as the single brand accent,
    a separate green reserved for live / today.
    Light theme is intentionally unchanged; it gets its own pass later.
-   ================================================================ */
+   NOTE: the BAKED block at the bottom overrides the base block
+   for dark/auto-dark — keep it last.
+================================================================ */
 
 :root,
 html[data-theme="dark"] {
@@ -18,7 +19,6 @@ html[data-theme="dark"] {
   --row-base: 44px;
   --grid-bw: 1px;
   --layer-pad-x: 6px;
-
   /* --- pills --- */
   --pillh: 28px;
   --gap: 6px;
@@ -37,23 +37,19 @@ html[data-theme="dark"] {
   --xpeak-size: 10.5px;
   --chip-bg-a: .13;
   --chip-r: 999px;
-
   /* --- day cell --- */
   --day-pad-y: 9px;
   --day-pad-x: 10px;
   --dnum-size: 14px;
   --wd-size: 11px;
-
   /* --- hero / type --- */
   --hero-month-size: 56px;
   --hero-year-size: 56px;
   --period-label-size: 22px;
-
   /* --- weekend tint: neutral wash, not accent --- */
   --wend-rgb: 154, 161, 171;
   --wend-alpha: 0.035;
   --wend-tint: rgba(var(--wend-rgb), var(--wend-alpha));
-
   /* --- palette: GRID dark ---
      Neutral graphite. No blue cast — the sport tints carry all the color. */
   --pitch: #0B0D10;
@@ -64,7 +60,6 @@ html[data-theme="dark"] {
   --ink: #F4F6F8;
   --sec: #9AA1AB;
   --sec2: #6B7280;
-
   /* Accent pair, same idiom as the source's --red / --red-ink:
      --accent       vivid, for strokes, icons, text on dark, focus, glow
      --accent-solid deep enough to carry white text at AA (4.86:1) */
@@ -72,22 +67,18 @@ html[data-theme="dark"] {
   --accent-solid: #D92B23;
   --accent-tint: rgba(232, 50, 42, .12);
   --on-accent: #FFFFFF;
-
   /* Semantic */
   --red: #D92B23;
   --on-red: #FFFFFF;
   --led: #1DB954;
-
   /* Depth */
   --scrim: rgba(8, 9, 11, .74);
   --shadow-lg: 0 24px 60px rgba(0, 0, 0, .50);
   --shadow-md: 0 12px 28px rgba(0, 0, 0, .40);
-
   /* Compatibility aliases — existing rules keep working untouched.
      New code should use --accent / --accent-tint. */
   --gold: var(--accent);
   --gold-tint: var(--accent-tint);
-
   /* --- typography --- */
   --font-display: 'Oswald', 'Arial Narrow', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
@@ -103,23 +94,18 @@ html[data-theme="light"] {
   --ink: #26241F;
   --sec: #8A8474;
   --sec2: #A39C8C;
-
   --accent: #C08A12;
   --accent-solid: #C08A12;
   --accent-tint: rgba(192, 138, 18, .10);
   --on-accent: #141821;
-
   --red: #E5484D;
   --on-red: #FFFFFF;
   --led: #0E9F6E;
-
   --scrim: rgba(38, 36, 31, .50);
   --shadow-lg: 0 24px 60px rgba(60, 50, 30, .22);
   --shadow-md: 0 12px 28px rgba(60, 50, 30, .16);
-
   --gold: var(--accent);
   --gold-tint: var(--accent-tint);
-
   --wend-rgb: 192, 138, 18;
   --wend-alpha: 0.015;
 }
@@ -134,23 +120,18 @@ html[data-theme="light"] {
     --ink: #26241F;
     --sec: #8A8474;
     --sec2: #A39C8C;
-
     --accent: #C08A12;
     --accent-solid: #C08A12;
     --accent-tint: rgba(192, 138, 18, .10);
     --on-accent: #141821;
-
     --red: #E5484D;
     --on-red: #FFFFFF;
     --led: #0E9F6E;
-
     --scrim: rgba(38, 36, 31, .50);
     --shadow-lg: 0 24px 60px rgba(60, 50, 30, .22);
     --shadow-md: 0 12px 28px rgba(60, 50, 30, .16);
-
     --gold: var(--accent);
     --gold-tint: var(--accent-tint);
-
     --wend-rgb: 192, 138, 18;
     --wend-alpha: 0.015;
   }
@@ -172,7 +153,10 @@ html[data-theme="light"] {
    BAKED FROM DESIGN TUNER — 2026-12-21
    Geometry + dark palette locked by user decision.
    Tuner panel is temporarily hidden in main.js (see comment there).
-   Do not edit by hand until final bake cleanup.
+   Follow-ups 21 Dec: pill seam (--layer-pad-x 2px, --pill-gap-x 4px)
+   and readability (--pill-title-size 11px, --pill-time-size 10px).
+   Comment syntax restored 21 Dec: the previous copy had broken
+   comment markers, which silently disabled the whole block.
 ================================================================ */
 :root,
 html[data-theme="dark"] {
@@ -182,12 +166,13 @@ html[data-theme="dark"] {
   --row-min-h: 200px;
   --row-base: 44px;
   --grid-bw: 1px;
-  --layer-pad-x: 6px;
+  --layer-pad-x: 2px;
   --wend-alpha: 0.035;
   --day-pad-y: 10px;
   --day-pad-x: 10px;
   --dnum-size: 14px;
   --wd-size: 11px;
+  /* pills */
   --pillh: 20px;
   --gap: 15px;
   --pill-gap-x: 4px;
@@ -197,13 +182,14 @@ html[data-theme="dark"] {
   --pill-border-w: 1px;
   --pill-bg-a: .14;
   --pill-edge-a: .45;
-  --pill-title-size: 10.5px;
+  --pill-title-size: 11px;
   --pill-idx-size: 10px;
-  --pill-time-size: 9px;
-  --pill-dot-size: 4px;
+  --pill-time-size: 10px;
+  --pill-dot-size: 4px; /* unused since dot removal; kept for tuner restore */
   --dim-alpha: 1;
   --xpeak-size: 8px;
   --chip-bg-a: 0.2;
+  /* hero / type */
   --hero-month-size: 40px;
   --hero-year-size: 30px;
   --period-label-size: 30px;
