@@ -2,7 +2,9 @@
    OVERLAP — css/calendar.css
    Month grid, weekdays, tint-pills, continuation edges,
    overlap tracks, UI body classes.
-   ================================================================ */
+   2026-12-21: dot removed; pill text = theme ink (max contrast);
+   .is-hot = whole-event hover highlight (toggled by main.js setHot).
+================================================================ */
 
 /* ---------- weekdays header ---------- */
 .weekdays {
@@ -36,7 +38,6 @@
   border-top: var(--grid-bw) solid var(--line);
 }
 .week-row:first-child { border-top: none; }
-
 .weeknum {
   display: flex;
   align-items: center;
@@ -46,7 +47,6 @@
   color: var(--sec);
   opacity: .7;
 }
-
 .day {
   border-right: var(--grid-bw) solid var(--line);
   padding: var(--day-pad-y) var(--day-pad-x);
@@ -55,7 +55,6 @@
 }
 .day:last-child { border-right: none; }
 .day.wend { background: rgba(var(--wend-rgb), var(--wend-alpha)); }
-
 .dnum {
   font-family: var(--font-mono);
   font-size: var(--dnum-size);
@@ -64,7 +63,6 @@
 }
 .day.outside .dnum { color: var(--sec); opacity: .45; }
 .day.today .dnum { color: var(--led); }
-
 .day.today::after {
   content: "TODAY";
   position: absolute;
@@ -75,7 +73,6 @@
   letter-spacing: .14em;
   color: var(--led);
 }
-
 .x-peak {
   position: absolute;
   top: var(--day-pad-y);
@@ -105,7 +102,6 @@
   padding: 0 var(--layer-pad-x);
   pointer-events: none;
 }
-
 .pill {
   pointer-events: auto;
   position: relative;
@@ -113,7 +109,9 @@
   border-radius: var(--pill-r);
   background: color-mix(in srgb, var(--c, transparent) calc(var(--pill-bg-a) * 100%), transparent);
   border: var(--pill-border-w) solid color-mix(in srgb, var(--c, transparent) calc(var(--pill-edge-a) * 100%), transparent);
-  color: var(--cd, var(--ink));
+  /* Theme ink, not sport ink: sports with dark ink were unreadable
+     on the soft tint over graphite. Sport coding stays in bg/border. */
+  color: var(--ink);
   display: flex;
   align-items: center;
   gap: var(--pill-inner-gap);
@@ -121,21 +119,13 @@
   margin-inline: calc(var(--pill-gap-x) / 2);
   cursor: pointer;
   overflow: hidden;
-  transition: filter .12s;
+  transition: filter .12s, transform .12s, box-shadow .12s, border-color .12s;
   min-width: 0;
 }
 .pill:hover { filter: brightness(1.22); }
 .pill:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
-}
-
-.p-dot {
-  width: var(--pill-dot-size);
-  height: var(--pill-dot-size);
-  border-radius: 50%;
-  background: var(--c);
-  flex: none;
 }
 .p-idx {
   font-family: var(--font-mono);
@@ -151,7 +141,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 700;
   font-size: var(--pill-title-size);
   text-transform: uppercase;
   letter-spacing: .06em;
@@ -159,14 +149,14 @@
 .p-time {
   font-family: var(--font-mono);
   font-size: var(--pill-time-size);
-  opacity: .85;
+  opacity: .95;
   flex: none;
 }
 .p-head,
 .p-tail {
   font-family: var(--font-mono);
   font-size: var(--pill-time-size);
-  opacity: .85;
+  opacity: .95;
   flex: none;
 }
 .p-tail { margin-left: auto; }
@@ -202,6 +192,17 @@
 }
 .pill.is-dimmed-soft:hover { opacity: .55; }
 
+/* hover: whole-event highlight — every segment across all week
+   rows, not only the piece under the cursor (main.js setHot). */
+.pill.is-hot {
+  opacity: 1;
+  z-index: 6;
+  filter: brightness(1.3);
+  border-color: var(--c);
+  transform: scaleY(1.08);
+  box-shadow: 0 2px 12px color-mix(in srgb, var(--c) calc(var(--pill-edge-a) * 100%), transparent);
+}
+
 /* ---------- empty state ---------- */
 .cal-empty {
   border: 1px dashed var(--line);
@@ -224,18 +225,13 @@
 
 /* ---------- UI body classes ---------- */
 body.no-titles .pill .p-t { display: none; }
-
 body.no-weekends .day.wend { background: none; }
 body.no-weekends .wd.wend { color: var(--sec); }
-
 body.no-grid .day { border-right-color: transparent; }
 body.no-grid .week-row { border-top-color: transparent; }
 body.no-grid .week-row:hover { border-top-color: var(--line); }
-
 body.no-weeknums .weekdays,
 body.no-weeknums .week-row { grid-template-columns: repeat(7, 1fr); }
-
 body.no-weeknums .weeknum,
 body.no-weeknums .weekdays > .weeknum-spacer { display: none; }
-
 body.no-weeknums .ev-layer { left: 0; }
