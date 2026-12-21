@@ -3,13 +3,14 @@
    Month grid, weekdays, tint-pills, continuation edges,
    overlap tracks, UI body classes.
    2026-12-21: dot removed; pill text = theme ink (max contrast);
-   .is-hot = whole-event hover highlight (toggled by main.js setHot).
+   .is-hot = whole-event hover highlight (toggled by main.js setHot);
+   week-number column removed — grid is 7 full columns now.
 ================================================================ */
 
 /* ---------- weekdays header ---------- */
 .weekdays {
   display: grid;
-  grid-template-columns: var(--wn) repeat(7, 1fr);
+  grid-template-columns: repeat(7, 1fr);
   background: var(--panel2);
   border: var(--grid-bw) solid var(--line);
   padding: 8px 0;
@@ -26,6 +27,11 @@
 }
 .wd.wend { color: var(--accent); }
 
+/* week numbers removed by design 2026-12-21:
+   nodes stay in DOM (monthView renders them) but never show */
+.weeknum,
+.weekdays > .weeknum-spacer { display: none; }
+
 /* ---------- month grid ---------- */
 .month-grid {
   border: var(--grid-bw) solid var(--line);
@@ -33,20 +39,11 @@
 }
 .week-row {
   display: grid;
-  grid-template-columns: var(--wn) repeat(7, 1fr);
+  grid-template-columns: repeat(7, 1fr);
   position: relative;
   border-top: var(--grid-bw) solid var(--line);
 }
 .week-row:first-child { border-top: none; }
-.weeknum {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--sec);
-  opacity: .7;
-}
 .day {
   border-right: var(--grid-bw) solid var(--line);
   padding: var(--day-pad-y) var(--day-pad-x);
@@ -92,7 +89,7 @@
 .ev-layer {
   position: absolute;
   top: var(--head);
-  left: var(--wn);
+  left: 0;
   right: 0;
   bottom: 6px;
   display: grid;
@@ -230,8 +227,3 @@ body.no-weekends .wd.wend { color: var(--sec); }
 body.no-grid .day { border-right-color: transparent; }
 body.no-grid .week-row { border-top-color: transparent; }
 body.no-grid .week-row:hover { border-top-color: var(--line); }
-body.no-weeknums .weekdays,
-body.no-weeknums .week-row { grid-template-columns: repeat(7, 1fr); }
-body.no-weeknums .weeknum,
-body.no-weeknums .weekdays > .weeknum-spacer { display: none; }
-body.no-weeknums .ev-layer { left: 0; }
