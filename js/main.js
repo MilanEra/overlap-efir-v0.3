@@ -114,7 +114,8 @@ async function bootstrap() {
       fmtWeekRange(a, b) + ' · ' + t('week.label', { n: isoWeek(thu) });
   }
 
-  function renderCurrentView(state) {
+    function renderCurrentView(state) {
+    setHot(null); /* DOM rebuilt — drop stale hover highlight */
     if (state.view === 'month') {
       renderMonthView(gridRoot, ctx, state);
     } else if (state.view === 'week') {
@@ -217,6 +218,24 @@ async function bootstrap() {
     modal.open(target.dataset.eventId);
   });
 
+  /* Hover: highlight the WHOLE event — every segment across all
+     week rows / day columns — not just the piece under cursor. */
+  let hotId = null;
+  function setHot(id) {
+    if (id === hotId) return;
+    hotId = id;
+    gridRoot.querySelectorAll('[data-event-id]').forEach((n) => {
+      n.classList.toggle('is-hot', n.dataset.eventId === hotId);
+    });
+  }
+  document.addEventListener('mouseover', (e) => {
+    const target = e.target && e.target.closest
+      ? e.target.closest('[data-event-id]')
+      : null;
+    setHot(target ? target.dataset.eventId : null);
+  });
+  gridRoot.addEventListener('mouseleave', () => setHot(null));
+   
   store.subscribe((state) => {
     applyTheme(state);
     applyUi(state);
