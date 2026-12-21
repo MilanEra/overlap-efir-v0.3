@@ -1,7 +1,8 @@
 /* ================================================================
    OVERLAP — js/components/pill.js
    Tint-pill (SOFT pattern on EFIR graphite):
-   dot + title + optional time + continuation edges.
+   title + optional time + continuation edges.
+   Dot removed 2026-12-21 by user decision — no p-dot anywhere.
 ================================================================ */
 
 import { el, esc, applyVars, tintVars, fmtShort, fmtTimeInTZ, pad2 } from '../utils.js';
@@ -13,12 +14,10 @@ export function buildPill(seg, opts) {
   const pill = el('div', 'pill');
   if (!seg.actualStart) pill.classList.add('cl');
   if (!seg.actualEnd) pill.classList.add('cr');
-
   pill.dataset.eventId = ev.id;
   pill.tabIndex = 0;
   pill.setAttribute('role', 'button');
   pill.setAttribute('aria-label', ev.title + ' — ' + ev.loc);
-
   applyVars(pill, tintVars(sport.color, sport.ink));
 
   /* left continuation date */
@@ -26,7 +25,6 @@ export function buildPill(seg, opts) {
     pill.appendChild(el('span', 'p-head', '‹ ' + fmtShort(ev.sDate)));
   }
 
-  pill.appendChild(el('i', 'p-dot'));
   pill.appendChild(el('span', 'p-t', esc(ev.title)));
 
   /* time if event has time */
