@@ -167,3 +167,54 @@ html[data-theme="light"] {
   --wk-stack-gap: 8px;
   --wk-stack-pad: 10px;
 }
+
+/* ================================================================
+   BAKED FROM DESIGN TUNER — 2026-12-21
+   Geometry + dark palette locked by user decision.
+   Tuner panel is temporarily hidden in main.js (see comment there).
+   Do not edit by hand until final bake cleanup.
+================================================================ */
+:root,
+html[data-theme="dark"] {
+  /* geometry */
+  --wn: 70px;
+  --head: 30px;
+  --row-min-h: 200px;
+  --row-base: 44px;
+  --grid-bw: 1px;
+  --layer-pad-x: 6px;
+  --wend-alpha: 0.035;
+  --day-pad-y: 10px;
+  --day-pad-x: 10px;
+  --dnum-size: 14px;
+  --wd-size: 11px;
+  --pillh: 20px;
+  --gap: 15px;
+  --pill-gap-x: 4px;
+  --pill-r: 5px;
+  --pill-pad-x: 12px;
+  --pill-inner-gap: 7px;
+  --pill-border-w: 1px;
+  --pill-bg-a: .14;
+  --pill-edge-a: .45;
+  --pill-title-size: 10.5px;
+  --pill-idx-size: 10px;
+  --pill-time-size: 9px;
+  --pill-dot-size: 4px;
+  --dim-alpha: 1;
+  --xpeak-size: 8px;
+  --chip-bg-a: 0.2;
+  --hero-month-size: 40px;
+  --hero-year-size: 30px;
+  --period-label-size: 30px;
+  /* dark palette */
+  --pitch: #0B0D10;
+  --panel: #3b3c3f;
+  --panel2: #0F1216;
+  --line: #24282F;
+  --ink: #faf9f9;
+  --sec: #ffffff;
+  --gold: #E8322A;
+  --led: #4fdf01;
+  --red: #D92B23;
+}
