@@ -196,10 +196,12 @@ async function bootstrap() {
     gotoDate: actions.gotoDate,
   });
 
-  /* temporary design tuner — remove when geometry locked */
-  initDesignTuner(() => {
-    renderCurrentView(store.get());
-  });
+  /* TEMPORARY HIDDEN (2026-12-21): tuner values are baked into
+     tokens.css (see BAKED FROM DESIGN TUNER block).
+     To restore the panel: uncomment the three lines below. */
+  // initDesignTuner(() => {
+  //   renderCurrentView(store.get());
+  // });
 
   document.addEventListener('click', (e) => {
     const target = e.target.closest('[data-event-id]');
